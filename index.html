@@ -5,11 +5,36 @@
  <meta name="theme-color" content="#183d32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Alice 公告">
  <meta name="description" content="填写中国时间，选择店铺或品类，生成美东与中欧时间的简短直播公告。"><meta name="color-scheme" content="light">
  <title>Alice · 直播公告助手</title><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css"><script src="./notice-core.js" defer></script><script src="./choices.js" defer></script><script src="./app.js" defer></script>
+ <link rel="stylesheet" href="./panel.css?v=20261231">
+ <script src="./calendar.js?v=20261231" defer></script>
 </head>
 <body>
  <header class="topbar"><a class="brand" href="./" aria-label="Alice 直播公告助手"><span class="brand-mark">a.</span><span>ALICE<small>LIVE NOTICE STUDIO</small></span></a><span class="private-label"><span></span>你的公告工作台</span></header>
  <main>
-  <section class="intro"><div><p class="eyebrow">A LITTLE PREP. A LOVELY LIVE.</p><h1>开播通知，<br class="mobile-break">填好就发<span>。</span></h1><p class="intro-text">填中国时间，自动转成美东与中欧时间。<br>选店铺或品类，加上链接就能发。</p></div><div class="intro-badge" aria-hidden="true"><span class="orbit"></span><span class="on-air-dot"></span><span>READY<br>TO GO LIVE</span><svg viewBox="0 0 40 40" fill="none"><path d="M21 5v13H8l21 17V22h12L21 5Z" fill="currentColor"/></svg></div></section>
+  <section class="fest" aria-label="节日提醒">
+  <div class="fest-hero">
+    <svg class="rays" viewBox="0 0 225 160" aria-hidden="true">
+      <defs>
+        <g id="spray" stroke="currentColor" stroke-linecap="round" fill="none">
+          <path d="M0 -14 V-43 M0 -52 V-54 M6 -28 L14 -66 M17 -77 L17.2 -78 M9 -20 L15 -36 M19 -46 L25 -59 M17 -25 L31 -46 M28 -28 L31 -31" />
+          <circle cx="39" cy="-42" r="1.5" fill="currentColor"/>
+        </g>
+        <g id="burst"><use href="#spray"/><use href="#spray" transform="rotate(45)"/><use href="#spray" transform="rotate(90)"/><use href="#spray" transform="rotate(135)"/><use href="#spray" transform="rotate(180)"/><use href="#spray" transform="rotate(225)"/><use href="#spray" transform="rotate(270)"/><use href="#spray" transform="rotate(315)"/></g>
+        <path id="glint" d="M0 -9 Q1 -1 7 0 Q1 1 0 9 Q-1 1 -7 0 Q-1 -1 0 -9" fill="currentColor"/>
+      </defs>
+      <use href="#burst" transform="translate(150 65) rotate(-8)"/><use href="#burst" transform="translate(57 90) scale(.54)" opacity=".75"/>
+      <use href="#glint" x="86" y="27"/><use href="#glint" x="150" y="65"/><use href="#glint" x="22" y="53"/><use href="#glint" x="206" y="109"/>
+    </svg>
+    <div class="fest-copy"><div id="fest-sub"></div><h1 id="fest-title">节日倒计时</h1><div id="fest-note"></div></div>
+    <div id="fest-zones"></div>
+  </div>
+  <div class="fest-dates">
+    <div class="fest-head"><h2>美国节日提醒</h2><span id="us-date"></span></div>
+    <p>提前两个月展示 · 点选节日查看倒计时</p>
+    <div id="us-list"></div>
+    <p hidden id="us-empty">未来两个月暂无已收录的节日。</p>
+  </div>
+</section>
   <div class="workspace">
    <section class="editor card" aria-labelledby="editor-title">
     <div class="section-heading"><div><p class="step">01 / 准备公告</p><h2 id="editor-title">今天，想发什么？</h2></div><span id="save-status" class="save-status" role="status">草稿仅存本机</span></div>
