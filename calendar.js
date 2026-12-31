@@ -26,7 +26,8 @@ function midnight(key,region){
 }
 function start(day){
   const d=new Date(day),y=d.getUTCFullYear(),m=d.getUTCMonth()+1;
-  return Math.min(date(y,m-2,d.getUTCDate()), date(y,m-1,0));
+  const month=m-3;
+  return Math.min(date(y,month,d.getUTCDate()), date(y,month+1,0));
 }
 // Gregorian Easter, Meeus/Jones/Butcher.
 function easter(y){
